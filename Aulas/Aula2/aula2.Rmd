@@ -1,0 +1,54 @@
+---
+title: "aula2"
+author: "Mariza M.B."
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r}
+library(DescTools)
+```
+
+```{r}
+x <- c(10, 12, 2, 9, 14, 15, 12, 16, 11, 13, 18, 20, 30)
+N <- length(x)
+N
+```
+
+```{r}
+var(x)*(N-1)/N
+```
+```{r}
+var(x)
+```
+```{r}
+sd(x)
+```
+```{r}
+MeanAD(x)
+```
+```{r}
+sum(abs(x - mean(x)))/N
+```
+```{r}
+Q1 <- quantile(x, 0.25)
+Q2 <- quantile(x, 0.75)
+AIQ <- IQR(x)
+```
+
+```{r}
+Q1 -  1.5*AIQ
+```
+```{r}
+Q1 -  3*AIQ
+```
+```{r}
+Q1 + 1.5*AIQ
+```
+```{r}
+par(mfrow=c(1,1))
+hist(x, main="Histogram", col="lightblue", bty="n")
+```
+```{r}
+boxplot(x, main="Boxplot", col="lightgreen",axes = FALSE )
+```

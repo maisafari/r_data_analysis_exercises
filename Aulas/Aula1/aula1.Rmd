@@ -1,0 +1,69 @@
+
+```{r}
+library(DescTools)
+```
+
+```{r}
+x <- c(1126, 1135, 1178, 4325)
+mean(x)
+```
+
+```{r}
+median(x)
+```
+```{r}
+mean(x, trim = 0.25)
+```
+
+```{r}
+y <- c(1000, 1900, 2600, 300)
+mean(y)
+```
+
+```{r}
+median(y)
+```
+
+
+```{r}
+mean(y, trim=0.25)
+```
+
+
+```{r}
+medgeom <- function(a) prod(a)^(1/length(a))
+medgeom(x)
+```
+
+```{r}
+medhar <- function(b) length(b) / sum(1/b)
+medhar(x)
+```
+
+```{r}
+DescTools::Gmean(x)
+```
+```{r}
+Hmean(x)
+```
+
+```{r}
+##install.packages("DescTools")
+help("Freq()")
+```
+
+```{r}
+x <- c(5, 6, 8, 10, 12, 9, 15, 13, 17, 16, 9, 8, 7, 6)
+Freq(ordered(x))
+```
+```{r}
+Freq(x, breaks= 3)
+```
+
+```{r}
+Freq(x, breaks = 3, right = FALSE)
+```
+
+```{r}
+quantile(x, c(0.25, 0.5, 0.75, 0.01, 0.05, 0.45, 0.8, 0.95, 0.99))
+```
